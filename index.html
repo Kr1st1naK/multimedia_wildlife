@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Save Our Wildlife – A conservation campaign raising awareness about endangered species and the importance of protecting natural habitats." />
+  <title>Save Our Wildlife</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <h1 class="main-heading">Save Our Wildlife</h1>
+    <p class="tagline">Every species matters. Every action counts.</p>
+  </header>
+
+  <main class="container" role="main">
+
+    <section class="video-section" aria-labelledby="video-label">
+      <h2 id="video-label" class="sr-only">Featured Wildlife Video</h2>
+
+      <div class="video-wrapper">
+        <video
+          id="wildlifeVideo"
+          class="wildlife-video"
+          controls
+          preload="metadata"
+          aria-label="Save Our Wildlife promotional video showing endangered species in their natural habitats"
+          poster=""
+        >
+          <source src="wildlife.mp4" type="video/mp4" />
+          <p>
+            Your browser does not support HTML5 video. 
+            <a href="wildlife.mp4" download>Download the video</a> instead.
+          </p>
+        </video>
+      </div>
+
+      <div class="video-controls">
+        <button
+          id="toggleBtn"
+          class="toggle-btn"
+          aria-pressed="false"
+          aria-controls="wildlifeVideo"
+        >
+          <span class="btn-icon" aria-hidden="true">▶</span>
+          <span class="btn-text">Play Video</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="description-section" aria-labelledby="desc-heading">
+      <h2 id="desc-heading" class="section-heading">Why It Matters</h2>
+      <p class="description">
+        Wildlife across the globe faces unprecedented threats from habitat destruction, 
+        climate change, and poaching. Over one million species are at risk of extinction — 
+        many within decades. Our conservation work protects ecosystems, restores habitats, 
+        and empowers communities to coexist with nature. 
+        <strong>Together, we can turn the tide.</strong>
+      </p>
+      <div class="stats" role="list" aria-label="Conservation statistics">
+        <div class="stat" role="listitem">
+          <span class="stat-number">1M+</span>
+          <span class="stat-label">Species at Risk</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-number">68%</span>
+          <span class="stat-label">Wildlife Decline Since 1970</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="stat-number">30%</span>
+          <span class="stat-label">Land to Protect by 2030</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>&copy; 2026 Save Our Wildlife Conservation. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

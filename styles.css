@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+
+/* ── Design Tokens ── */
+:root {
+  --clr-forest:      #1a3a2a;   /* deep forest green – primary bg */
+  --clr-canopy:      #2d5c3f;   /* mid green – card/section bg    */
+  --clr-amber:       #e8a020;   /* warm amber – accent            */
+  --clr-amber-light: #f5c55a;   /* lighter amber – hover          */
+  --clr-cream:       #f7f2ea;   /* off-white – body text          */
+  --clr-muted:       #a8bba0;   /* muted sage – secondary text    */
+  --clr-overlay:     rgba(26, 58, 42, 0.72);
+
+  --ff-display: 'Playfair Display', Georgia, serif;
+  --ff-body:    'Inter', system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  --shadow-card: 0 8px 32px rgba(0,0,0,0.35);
+  --shadow-btn:  0 4px 16px rgba(232,160,32,0.4);
+
+  --transition: 0.25s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Accessibility: skip link ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Base ── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--clr-forest);
+  color: var(--clr-cream);
+  font-family: var(--ff-body);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.7;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Focus visible (accessibility) ── */
+:focus-visible {
+  outline: 3px solid var(--clr-amber);
+  outline-offset: 4px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Header ── */
+.site-header {
+  background: linear-gradient(135deg, var(--clr-forest) 0%, var(--clr-canopy) 100%);
+  text-align: center;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.5rem clamp(2rem, 4vw, 3.5rem);
+  border-bottom: 3px solid var(--clr-amber);
+  position: relative;
+  overflow: hidden;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.main-heading {
+  font-family: var(--ff-display);
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: 900;
+  color: var(--clr-amber);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-shadow: 0 2px 24px rgba(232,160,32,0.25);
+  position: relative;
+}
+
+.tagline {
+  margin-top: 0.75rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+  color: var(--clr-muted);
+  font-style: italic;
+  letter-spacing: 0.04em;
+  position: relative;
+}
+
+/* ── Main Container ── */
+.container {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ── Video Section ── */
+.video-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #000;
+  box-shadow: var(--shadow-card);
+  border: 2px solid var(--clr-canopy);
+  aspect-ratio: 16 / 9;
+}
+
+.wildlife-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+
+/* ── Toggle Button ── */
+.video-controls {
+  display: flex;
+  justify-content: center;
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--clr-amber);
+  color: var(--clr-forest);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 2rem;
+  font-family: var(--ff-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  letter-spacing: 0.02em;
+  min-width: 160px;
+  justify-content: center;
+}
+
+.toggle-btn:hover {
+  background: var(--clr-amber-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(232,160,32,0.55);
+}
+
+.toggle-btn:active {
+  transform: translateY(0);
+}
+
+/* Hidden video state */
+.wildlife-video.is-hidden {
+  display: none;
+}
+
+/* ── Description Section ── */
+.description-section {
+  background: var(--clr-canopy);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.75rem, 4vw, 3rem);
+  box-shadow: var(--shadow-card);
+  border-left: 5px solid var(--clr-amber);
+}
+
+.section-heading {
+  font-family: var(--ff-display);
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  color: var(--clr-amber);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.description {
+  color: var(--clr-cream);
+  max-width: 68ch;
+  margin-bottom: 2rem;
+}
+
+/* ── Stats Row ── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.stat {
+  background: rgba(26,58,42,0.6);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1rem;
+  text-align: center;
+  border: 1px solid rgba(232,160,32,0.2);
+}
+
+.stat-number {
+  display: block;
+  font-family: var(--ff-display);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 900;
+  color: var(--clr-amber);
+  line-height: 1.1;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--clr-muted);
+  margin-top: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ── Footer ── */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.85rem;
+  color: var(--clr-muted);
+  border-top: 1px solid var(--clr-canopy);
+}
+
+/* ── Responsive: Tablet and below ── */
+@media (max-width: 640px) {
+  .toggle-btn {
+    width: 100%;
+  }
+
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Reduced motion (accessibility) ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
